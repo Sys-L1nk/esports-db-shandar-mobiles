@@ -4,10 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Esports Tournament &amp; Team Management</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23ff7a1a%27/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23b23cff%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="intro-open">
+  <!-- Intro page -->
+  <section class="intro" id="intro" aria-label="Project introduction">
+    <div class="intro-frame">
+      <header class="intro-nav">
+        <div class="intro-logo"><span class="brand-mark">SM</span> Shandar Mobiles</div>
+        <div class="intro-links">
+          <span>Database Lab Project</span>
+          <span>SQL Server</span>
+          <span>Node.js + Express</span>
+        </div>
+      </header>
+
+      <svg class="intro-curve" viewBox="0 0 600 700" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="100" d="M140 0 C 60 120, 260 160, 200 260 S 40 420, 180 520 S 420 600, 360 700" />
+      </svg>
+
+      <div class="intro-text">
+        <h1 class="intro-title">
+          <span class="outline">Esports</span>
+          <span class="solid">Tournament</span>
+        </h1>
+        <p class="intro-sub">&amp; Team Management System</p>
+        <p class="intro-desc">A database lab project built on Microsoft SQL Server. It keeps track of teams, players, tournaments, matches, sponsors and transfers, and shows the data through a small web app.</p>
+        <div class="intro-actions">
+          <button class="btn primary big" id="intro-enter" type="button">Open the app</button>
+          <a class="btn ghost big" href="#showcase" id="intro-sql">See the SQL</a>
+        </div>
+      </div>
+
+      <div class="intro-art" aria-hidden="true">
+        <div class="intro-blob"></div>
+        <div class="intro-ring"></div>
+        <div class="chevrons"><span></span><span></span><span></span><span></span></div>
+        <div class="plus-grid"></div>
+      </div>
+
+      <div class="intro-people">
+        <figure class="person p1">
+          <img src="img/member1.png" alt="Group member one">
+        </figure>
+        <figure class="person p2">
+          <img src="img/member2.png" alt="Group member two">
+        </figure>
+      </div>
+
+    </div>
+  </section>
   <aside class="sidebar">
     <div class="brand">
       <span class="brand-mark">ET</span>
@@ -22,6 +72,8 @@
       <a href="#showcase" data-page="showcase">SQL Showcase</a>
       <a href="#transfers" data-page="transfers">Transfers &amp; Standings</a>
     </nav>
+    <div class="side-deco" aria-hidden="true"><span></span><span></span><span></span></div>
+    <button class="btn ghost side-intro" id="show-intro" type="button">View intro</button>
     <div class="conn" id="conn">Connecting to SQL Server...</div>
   </aside>
 
@@ -138,5 +190,6 @@
   <div class="toast" id="toast"></div>
 
   <script src="app.js"></script>
+  <script src="intro.js"></script>
 </body>
 </html>
