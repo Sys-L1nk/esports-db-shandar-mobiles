@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esports Tournament &amp; Team Management</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23ff7a1a%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">ET</span>
+      <div>
+        <div class="brand-name">Esports Tournament</div>
+        <div class="brand-sub">&amp; Team Management</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#dashboard" data-page="dashboard" class="active">Dashboard</a>
+      <a href="#data" data-page="data">Manage Data</a>
+      <a href="#showcase" data-page="showcase">SQL Showcase</a>
+      <a href="#transfers" data-page="transfers">Transfers &amp; Standings</a>
+    </nav>
+    <div class="conn" id="conn">Connecting to SQL Server...</div>
+  </aside>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="page-dashboard" class="page active">
+      <header class="page-head">
+        <h1>Dashboard</h1>
+        <p>Live numbers from the EsportsDB database.</p>
+      </header>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Top players by KDA</h2>
+          <div id="dash-leaderboard"></div>
+        </div>
+        <div class="panel">
+          <h2>Upcoming and ongoing tournaments</h2>
+          <div id="dash-upcoming"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Recent match results</h2>
+        <div id="dash-matches"></div>
+      </div>
+      <div class="panel">
+        <h2>Team financials</h2>
+        <div id="dash-financials"></div>
+      </div>
+    </section>
+
+    <!-- Manage data -->
+    <section id="page-data" class="page">
+      <header class="page-head">
+        <h1>Manage Data</h1>
+        <p>Insert, update and delete rows in the 10 tables. Constraint and trigger errors from SQL Server are shown as they come back.</p>
+      </header>
+      <div class="tabs" id="table-tabs"></div>
+      <div class="panel">
+        <div class="toolbar">
+          <input type="search" id="table-search" placeholder="Filter rows...">
+          <button class="btn primary" id="btn-add">Add row</button>
+        </div>
+        <div id="table-view"></div>
+      </div>
+    </section>
+
+    <!-- SQL Showcase -->
+    <section id="page-showcase" class="page">
+      <header class="page-head">
+        <h1>SQL Showcase</h1>
+        <p>Pick a query to run it on the server. The exact SQL is shown above the result.</p>
+      </header>
+      <div class="showcase">
+        <div class="panel query-list" id="query-list"></div>
+        <div class="panel query-output">
+          <h2 id="q-title">Select a query</h2>
+          <p class="muted" id="q-desc"></p>
+          <pre class="sql" id="q-sql"></pre>
+          <div id="q-result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transfers -->
+    <section id="page-transfers" class="page">
+      <header class="page-head">
+        <h1>Transfers &amp; Standings</h1>
+        <p>Player transfers run the stored procedure <code>sp_TransferPlayer</code> inside a transaction.</p>
+      </header>
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Transfer a player</h2>
+          <form id="transfer-form" class="form">
+            <label>Player<select name="player_id" id="tr-player" required></select></label>
+            <label>New team<select name="new_team_id" id="tr-team" required></select></label>
+            <label>Transfer fee<input type="number" name="transfer_fee" min="0" step="0.01" value="0"></label>
+            <button class="btn primary" type="submit">Run sp_TransferPlayer</button>
+          </form>
+          <div id="transfer-result"></div>
+        </div>
+        <div class="panel">
+          <h2>Tournament standings</h2>
+          <div class="form">
+            <label>Tournament<select id="st-tournament"></select></label>
+          </div>
+          <pre class="sql">EXEC sp_TournamentStandings @tournament_id = <span id="st-id">1</span>;</pre>
+          <div id="standings"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Captain and rookie pairs (SELF JOIN view)</h2>
+        <div id="mentorship"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Row editor -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modal-title">Add row</h2>
+        <button class="icon-btn" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="row-form" class="form two-col"></form>
+      <div class="modal-error" id="modal-error"></div>
+      <div class="modal-foot">
+        <button class="btn" id="modal-cancel" type="button">Cancel</button>
+        <button class="btn primary" id="modal-save" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
