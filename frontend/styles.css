@@ -480,6 +480,49 @@ body.intro-open .intro { display: block; }
 .intro.play .person.p2 { animation-delay: .6s; }
 @keyframes slideUp { to { transform: translateY(0); } }
 
+/* Hover on the team photos */
+.person { position: relative; cursor: pointer; outline: none; }
+.person img { transition: transform .35s ease, filter .35s ease; transform-origin: 50% 100%; }
+.intro-people:hover .person img,
+.intro-people:focus-within .person img { filter: brightness(.55) saturate(.7) drop-shadow(0 10px 30px rgba(0, 0, 0, .55)); }
+.intro-people .person:hover img,
+.intro-people .person:focus-within img {
+  transform: scale(1.04);
+  filter: brightness(1.08) drop-shadow(0 0 22px rgba(178, 60, 255, .85)) drop-shadow(0 10px 30px rgba(0, 0, 0, .55));
+}
+.person:hover, .person:focus-within { z-index: 3; }
+
+.person-card {
+  position: absolute; left: 50%; top: 30%;
+  transform: translate(-50%, 14px) scale(.92);
+  opacity: 0; pointer-events: none;
+  min-width: 210px; padding: 14px 18px;
+  text-align: center; white-space: nowrap;
+  background: rgba(16, 8, 24, .88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(178, 60, 255, .7);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .55), var(--glow);
+  transition: opacity .3s ease, transform .3s cubic-bezier(.2, .85, .25, 1.2);
+}
+.person:hover .person-card, .person:focus-within .person-card {
+  opacity: 1; pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+.person-card .role {
+  display: block; margin-bottom: 8px;
+  font-family: var(--display); font-size: 20px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .04em; color: #fff;
+}
+.person-card a {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--ui); font-weight: 700; font-size: 15px;
+  color: var(--accent-2); text-decoration: none;
+}
+.person-card a:hover { color: #fff; }
+.person-card svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.person-card svg circle:last-child { fill: currentColor; stroke: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .intro.play .person, .intro.play .intro-text > *, .intro.play .intro-curve path, .intro.play .chevrons span { animation-duration: .01s; animation-delay: 0s; }
 }
